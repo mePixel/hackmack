@@ -95,8 +95,44 @@ img[src$="-mosaic.png"] {
 .nav__right { flex-shrink: 0; }
 .nav__cta .fbtn__label, .hero__join .fbtn__label { font-weight: 700; }
 .hero__date { display: block; margin-bottom: 8px; font-size: 32px; line-height: 1.2; }
-.footer__wordmark { display: block; width: 100%; max-width: 880px; margin-bottom: 24px; }
+.footer__wordmark { display: block; width: 100%; margin-bottom: 16px; }
 .footer__wordmark img { width: 100%; height: auto; image-rendering: pixelated; }
+/* The skyline is 330 blocks wide so the full-width band stays short; its blocks are smaller than the wordmark's. */
+.footer .footer__top { display: block; }
+.footer__skyline { display: block; width: 100%; height: auto; margin-bottom: 24px; }
+/* Trolley runs out along the jib one cell at a time, lowers the load, then returns. */
+.sky__trolley { animation: sky-trolley 10s infinite; }
+.sky__load { animation: sky-hoist 10s infinite; }
+.sky__cable { opacity: 0; animation: sky-cable-1 10s steps(1) infinite; }
+.sky__cable--2 { animation-name: sky-cable-2; }
+@keyframes sky-trolley {
+  0%, 12% { transform: translateX(0); animation-timing-function: steps(6, end); }
+  30%, 70% { transform: translateX(-12px); animation-timing-function: steps(6, end); }
+  88%, 100% { transform: translateX(0); }
+}
+@keyframes sky-hoist {
+  0%, 36% { transform: translateY(0); animation-timing-function: steps(2, end); }
+  44%, 56% { transform: translateY(4px); animation-timing-function: steps(2, end); }
+  64%, 100% { transform: translateY(0); }
+}
+@keyframes sky-cable-1 { 0% { opacity: 0; } 40% { opacity: 1; } 60% { opacity: 0; } }
+@keyframes sky-cable-2 { 0% { opacity: 0; } 44% { opacity: 1; } 56% { opacity: 0; } }
+/* A pulse of current travels along the wires; the crane's warning light blinks. */
+.sky__spark { opacity: 0; animation: sky-spark 4.8s steps(1) infinite; animation-delay: calc(var(--i) * 0.06s); }
+@keyframes sky-spark { 0% { opacity: 1; } 2.5% { opacity: 0; } }
+.sky__beacon { animation: sky-beacon 1.6s steps(1) infinite; }
+/* The 22-block train enters from the left, crosses one block per step, then the line stays empty a moment. */
+.sky__train { transform: translateX(-44px); animation: sky-train 12s infinite; }
+@keyframes sky-train {
+  0% { transform: translateX(-44px); animation-timing-function: steps(352, end); }
+  85%, 100% { transform: translateX(660px); }
+}
+@keyframes sky-beacon { 50% { fill: #e4f0d2; } }
+.sky__beacon--2 { animation-delay: -0.8s; }
+@media (prefers-reduced-motion: reduce) {
+  .sky__trolley, .sky__load, .sky__cable, .sky__spark, .sky__beacon, .sky__train { animation: none; }
+  .sky__train { transform: translateX(300px); }
+}
 
 @media (min-width: 811px) {
   .hero__join { display: none !important; }
