@@ -13,6 +13,7 @@ import { init as faq } from './faq.js';
 import { init as forms } from './forms.js';
 import { init as loadMore } from './load-more.js';
 import { init as compareTable } from './compare-table.js';
+import { init as trainGame } from './train-game.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 nav(reduced);
@@ -27,3 +28,4 @@ faq(reduced);
 forms(reduced);
 loadMore(reduced);
 compareTable(reduced);
+trainGame(reduced);

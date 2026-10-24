@@ -127,11 +127,32 @@ img[src$="-mosaic.png"] {
   0% { transform: translateX(-44px); animation-timing-function: steps(352, end); }
   85%, 100% { transform: translateX(660px); }
 }
+/* train-game.js crops the viewBox to 264 units on narrow screens, so the idle run ends there. */
+@keyframes sky-train-narrow {
+  0% { transform: translateX(-44px); animation-timing-function: steps(154, end); }
+  85%, 100% { transform: translateX(264px); }
+}
+@media (max-width: 810px) {
+  .sky__train { animation-name: sky-train-narrow; animation-duration: 7s; }
+}
 @keyframes sky-beacon { 50% { fill: #e4f0d2; } }
+/* Train game (src/scripts/train-game.js): the train parks on the left and the script positions it. */
+.sky__train { cursor: pointer; outline: none; }
+.sky__train:focus-visible { outline: 1px solid #323929; }
+.footer__skyline.is-playing { cursor: pointer; touch-action: manipulation; user-select: none; }
+.footer__skyline.is-playing .sky__train { animation: none; }
+.sky__dup { display: none; }
+.footer__skyline.is-playing .sky__dup { display: inline; }
+.sky__score, .sky__quit { font: 700 6px/1 ui-monospace, monospace; fill: #323929; }
+.sky__quit { display: none; cursor: pointer; }
+.footer__skyline.is-playing .sky__quit { display: inline; }
 .sky__beacon--2 { animation-delay: -0.8s; }
 @media (prefers-reduced-motion: reduce) {
   .sky__trolley, .sky__load, .sky__cable, .sky__spark, .sky__beacon, .sky__train { animation: none; }
   .sky__train { transform: translateX(300px); }
+}
+@media (max-width: 810px) and (prefers-reduced-motion: reduce) {
+  .sky__train { transform: translateX(110px); }
 }
 
 @media (min-width: 811px) {
