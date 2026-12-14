@@ -85,7 +85,6 @@ faq:
 closing:
   title: Join Infrastructure and AI Hackathon
   description: Come on your own or with a team. We’ll see you in Dornbirn.
-heroImage: /assets/jael-vallee-BvpTdaKbCcQ-unsplash.jpg
 sections:
   why:
     badge: The experience
@@ -320,7 +319,7 @@ Edit the settings above to update the website. Keep the `---` lines and YAML ind
 
 - `name`: event name in the heading, navigation, footer, and metadata. Also review name mentions in `about.description` and `closing.title`.
 - `theme`: brand colors; keep hexadecimal colors in quotes.
-- `heroImage` and `images`: main photographs, decorative backgrounds, and favicon.
+- `images`: main photographs, decorative backgrounds, and favicon.
 - `logos`: partner logos (`d` is the default image, `h2` is the hover image).
 - `benefits`, `features`, `people`, and `steps`: section text and images.
 - `enabled`: show or hide optional sections. Set `venue: true` once the venue is confirmed to restore its section, links, and public venue details.

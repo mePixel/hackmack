@@ -1,0 +1,88 @@
+<canvas aria-hidden="true" height="206"></canvas>
+<button type="button" aria-label="Pause animation" hidden></button>
+
+<script>
+  import { createValley } from '../scripts/valley.js';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('#hero-media canvas')!;
+  const toggle = canvas.nextElementSibling as HTMLButtonElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches;
+  let visible = false;
+  let elapsed = 0;
+  let timer: number | undefined;
+  let draw = createValley(canvas);
+
+  function syncPlayback() {
+    window.clearInterval(timer);
+    toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    toggle.classList.toggle('paused', paused);
+    draw(elapsed);
+    if (visible && !paused && !document.hidden) {
+      timer = window.setInterval(() => {
+        elapsed += 0.05;
+        draw(elapsed);
+      }, 50);
+    }
+  }
+
+  new ResizeObserver(() => {
+    draw = createValley(canvas);
+    draw(elapsed);
+  }).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', syncPlayback);
+  reduced.addEventListener('change', () => {
+    paused = reduced.matches;
+    syncPlayback();
+  });
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    syncPlayback();
+  });
+  toggle.hidden = false;
+</script>
+
+<style>
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+
+  button {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #ffffff75;
+    background: #101933cc;
+    cursor: pointer;
+  }
+
+  button::before {
+    content: '';
+    display: block;
+    margin: auto;
+    width: 4px;
+    height: 12px;
+    border-inline: 3px solid white;
+    box-sizing: content-box;
+  }
+
+  button.paused::before {
+    width: 0;
+    height: 0;
+    border: 7px solid transparent;
+    border-right: 0;
+    border-left: 11px solid white;
+    transform: translateX(1px);
+  }
+</style>

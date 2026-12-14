@@ -250,13 +250,7 @@ img {
 }
 
 /* ============ HERO ============ */
-/* Framer: a fixed 1240x619 panel (24px radius) sitting 93px from the top of
-   the document; the image inside scales slowly as the section scrolls away. */
-
 .hero {
-  /* The panel is absolutely placed inside a section of fixed height, so it
-     can grow past the container on scroll without moving anything below.
-     Both heights are tokens so the phone breakpoint can restate them once. */
   --hero-top: 20px;
   --hero-rest-h: 619px;
   position: relative;
@@ -275,26 +269,7 @@ img {
   translate: -50% 0;
   border-radius: 24px;
   overflow: hidden;
-  background: #c8855d;
-}
-
-.hero__img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100.5%;
-  max-width: none;
-  height: 127.5%;
-  object-fit: cover;
-  filter: brightness(0.85) contrast(0.85);
-  transform: translate(-50%, -50%);
-}
-
-.hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.12);
-  pointer-events: none;
+  background: #253960;
 }
 
 .hero__content {

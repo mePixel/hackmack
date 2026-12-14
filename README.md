@@ -22,7 +22,7 @@ Edit [`src/content/event.md`](src/content/event.md). The YAML settings between t
 
 - **Name and text:** `name`, `edition`, `description`, section headings, FAQs, schedule, and navigation.
 - **Brand colors:** `theme.accent`, `theme.background`, and `theme.ink`.
-- **Images:** `heroImage`, `images`, and image paths in the section lists.
+- **Images:** `images`, and image paths in the section lists.
 - **Partner logos:** `logos` and `logosLabel`.
 - **Registration:** `registration.url` and `contactEmail`.
 - **Visible sections:** `enabled` switches.

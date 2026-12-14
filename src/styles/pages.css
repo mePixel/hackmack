@@ -1272,8 +1272,6 @@ h3.wdquote__value {
   .page .faq,
   .page .integrations,
   .page .cta { padding: 40px 0; }
-  /* Below 1200 Framer swaps the hero art to a fixed 1050px-tall crop. */
-  .page .hero__img { width: 120.65%; height: 1050px; }
   /* Framer stacks the section headers at tablet: heading on a 540 measure,
      lede on 420 underneath. */
   .page .why__header,
@@ -1353,7 +1351,6 @@ h3.wdquote__value {
   /* Framer's phone hero: panel 100px from the top, 586 tall. */
   /* Framer's phone hero: panel 100px from the top, 586 tall. */
   .page .hero { --hero-top: 100px; --hero-rest-h: 586px; }
-  .page .hero__img { width: 120.7%; height: 1050px; }
   /* The taller footer wordmark block adds 54px on every phone route. */
   .page .footer { margin-top: 46px; }
   .contact { padding-bottom: 190px; }
