@@ -3,7 +3,7 @@ name: Infrastructure and AI Hackathon
 edition: "2027"
 demo: true
 description: A 24-hour hackathon in Dornbirn. Come with friends or find a team here, work on a project, and show it on Sunday.
-date: March 27–28, 2027
+date: 15.–16. Mai 2027
 location: FH Dornbirn, Austria
 venue: FH Dornbirn
 format: In person
@@ -50,7 +50,7 @@ about:
     - Present your project on Sunday.
 schedule:
   - day: Saturday
-    date: March 27
+    date: 15. Mai
     items:
       - time: "11:00"
         title: Opening & Kick-off
@@ -59,7 +59,7 @@ schedule:
       - time: "13:00"
         title: Hackathon Start
   - day: Sunday
-    date: March 28
+    date: 16. Mai
     items:
       - time: "13:00"
         title: Hackathon Ends & Project Submission
